@@ -36,7 +36,7 @@ First install various libraries and programs needed later on:
 
 ```
 sudo apt-get update
-sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-config perl perl-modules libarchive-zip-perl mkvtoolnix rclone gnupg openssl libpq5 libpq-dev libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-3 libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev libpcre++-dev
+sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-config perl perl-modules libarchive-zip-perl mkvtoolnix rclone gnupg openssl libpq5 libpq-dev libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-3 libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev
 ```
 
 ### Install asdf
@@ -181,6 +181,7 @@ psql --version
 You can skip this step if you're running a private Danbooru instance just for yourself, and you don't mind reduced image serving performance (still perfectly fine for a single user).
 
 ```
+sudo apt-get install libpcre++-dev
 curl -L https://openresty.org/download/openresty-1.21.4.1.tar.gz | tar -C $HOME -xzvf -
 cd /usr/local/src/openresty-1.21.4.1
 
