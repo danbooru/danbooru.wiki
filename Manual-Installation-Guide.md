@@ -182,8 +182,9 @@ You can skip this step if you're running a private Danbooru instance just for yo
 
 ```
 sudo apt-get install libpcre++-dev
+
 curl -L https://openresty.org/download/openresty-1.21.4.1.tar.gz | tar -C $HOME -xzvf -
-cd /usr/local/src/openresty-1.21.4.1
+cd ~/openresty-1.21.4.1
 
 # https://github.com/openresty/docker-openresty/blob/master/alpine/Dockerfile
 ./configure -j$(nproc) --prefix=/usr/local \
