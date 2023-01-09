@@ -18,7 +18,7 @@ Danbooru has the following OS-level dependencies:
 * Node.js 14.15.5 (for building the JS and CSS files)
 * Postgres 14+ (for the database)
 * Mozjpeg 4.1.1 (for generating thumbnails)
-* Libvips 8.13.3 (for generating thumbnails)
+* Libvips 8.14.1 (for generating thumbnails)
 * FFmpeg 5.1.2 (for processing videos and GIFs)
 * ExifTool 12.50 (for extracting image metadata)
 * Perl (for ExifTool)
@@ -36,7 +36,7 @@ First install various libraries and programs needed later on:
 
 ```
 sudo apt-get update
-sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-config perl perl-modules libarchive-zip-perl mkvtoolnix rclone gnupg openssl libpq5 libpq-dev libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-3 libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev
+sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-config perl perl-modules meson libgirepository1.0-dev libarchive-zip-perl mkvtoolnix rclone gnupg openssl libpq5 libpq-dev libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-3 libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev
 ```
 
 ### Install asdf
@@ -103,13 +103,14 @@ See the [MozJPEG documentation](https://github.com/mozilla/mozjpeg/blob/master/B
 [Libvips](https://www.libvips.org/) is the image library used for processing images and generating thumbnails.
 
 ```
-curl -L https://github.com/libvips/libvips/releases/download/v8.13.3/vips-8.13.3.tar.gz | tar -C $HOME -xzvf -
-cd ~/vips-8.13.3
+curl -L https://github.com/libvips/libvips/releases/download/v8.14.1/vips-8.14.1.tar.xz | tar -C $HOME -xJvf -
+cd ~/vips-8.14.1
 
-./configure --disable-static
-CFLAGS="-O2" make -j
-sudo make install
-sudo ldconfig
+meson build --prefix /usr/local --buildtype release
+cd build
+meson compile
+meson install
+ldconfig
 
 vips --version
 ```
