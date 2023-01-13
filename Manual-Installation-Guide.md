@@ -36,8 +36,16 @@ First install various libraries and programs needed later on:
 
 ```
 sudo apt-get update
-sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-config perl perl-modules meson libgirepository1.0-dev libarchive-zip-perl mkvtoolnix rclone gnupg openssl libpq5 libpq-dev libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-3 libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev libyaml-dev libffi-dev libreadline-dev
+sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-config perl perl-modules \
+  meson libgirepository1.0-dev libarchive-zip-perl mkvtoolnix rclone gnupg openssl libpq5 libpq-dev \
+  libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-3 libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 \
+  libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev \
+  libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev \
+  libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev \
+  libyaml-dev libffi-dev libreadline-dev
 ```
+
+These are the requirements for Ubuntu 22.10. If you're running another distro or another version of Ubuntu, you may have to adapt the names or versions of some of these packages.
 
 ### Install asdf
 
