@@ -78,13 +78,6 @@ export RUBY_YJIT_ENABLE=1 # Optional, to enable YJIT if YJIT support was built.
 ruby --version
 ```
 
-To upgrade from an older version of Ruby, do the following before running `asdf install ruby`:
-
-```
-asdf plugin update ruby
-asdf update ruby
-```
-
 ### Install Node.js
 
 [Node.js](https://nodejs.org/en/) is used to run Javascript tools to process the CSS and Javascript files.
@@ -351,6 +344,57 @@ If you plan to upload from sites like Pixiv, Twitter, etc, you will need to conf
 By default, image files will be stored in `public/data`. See the `storage_manager` option to store files in a different location, or on cloud storage or a remote machine.
 
 After editing your config, be sure to restart the Danbooru server.
+
+# Updating Danbooru
+
+Periodically you will need to update your Danbooru installation. Do the following to update your install:
+
+```
+git pull
+bin/bundle install
+bin/rails db:migrate
+```
+
+This will pull the latest code, and update Ruby gems and run database migrations if necessary. See below for more instructions on these commands. 
+
+You may also need to update external dependencies like Ruby, libvips, Exiftool, etc, occasionally. This will have to be done by hand, by repeating the installation instructions above.
+
+### Updating the code
+
+Run `git pull` to fetch the latest code.
+
+If you've edited the code, then running `git pull` may create merge conflicts that you will have to resolve by hand. It's recommended to keep your changes on a separate branch, that way you can rebase your changes on top of `master` every time you pull an update.
+
+You should read the git commit logs to see if there are any changes that impact you, or if there are any manual steps you need to take after the upgrade.
+
+### Updating Ruby gems
+
+Updating your Ruby gems is necessary whenever `Gemfile` or `Gemfile.lock` is updated.  Run `bin/bundle install` to update your gems.
+
+### Running database migrations
+
+Running database migrations is necessary whenever the database schema changes. This happens when a new migration is added in `db/migrate`. Run `bin/rails db:migrate` to migrate your database.
+
+You can run `bin/rails db:rollback` to undo the migration if there's a problem. You might also want to take a backup before running migrations, just in case.
+
+In some cases a migration might also require running a fix script in `script/fixes` to populate or fix data after running the migration. Read the git commit logs to know when this is necessary.
+
+### Updating Ruby
+
+Do this when updating to a new Ruby version:
+
+```
+# Update asdf to be able to install the latest Ruby version
+asdf update
+asdf plugin update ruby
+
+# Install latest Ruby version
+asdf install ruby 3.2.1
+asdf shell ruby 3.2.1
+
+# Reinstall Ruby gems
+bin/bundle install
+```
 
 # Troubleshooting
 
