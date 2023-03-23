@@ -18,7 +18,7 @@ Danbooru has the following OS-level dependencies:
 * Node.js 14.15.5 (for building the JS and CSS files)
 * Postgres 14+ (for the database)
 * Mozjpeg 4.1.1 (for generating thumbnails)
-* Libvips 8.14.1 (for generating thumbnails)
+* Libvips 8.14.2 (for generating thumbnails)
 * FFmpeg 5.1.2 (for processing videos and GIFs)
 * ExifTool 12.50 (for extracting image metadata)
 * Perl (for ExifTool)
@@ -116,8 +116,8 @@ See the [MozJPEG documentation](https://github.com/mozilla/mozjpeg/blob/master/B
 [Libvips](https://www.libvips.org/) is the image library used for processing images and generating thumbnails.
 
 ```
-curl -L https://github.com/libvips/libvips/releases/download/v8.14.1/vips-8.14.1.tar.xz | tar -C $HOME -xJvf -
-cd ~/vips-8.14.1
+curl -L https://github.com/libvips/libvips/releases/download/v8.14.2/vips-8.14.2.tar.xz | tar -C $HOME -xJvf -
+cd ~/vips-8.14.2
 
 meson build --prefix /usr/local --buildtype release
 cd build
