@@ -84,8 +84,8 @@ ruby --version
 
 ```
 asdf plugin add nodejs
-asdf install nodejs 14.15.5
-asdf global nodejs 14.15.5
+asdf install nodejs 20.10.0
+asdf global nodejs 20.10.0
 npm install -g yarn
 
 node --version
@@ -96,8 +96,8 @@ node --version
 [MozJPEG](https://github.com/mozilla/mozjpeg) is a libjpeg replacement that has better quality and compression performance than libjpeg. MozJPEG is used for generating thumbnails.
 
 ```
-curl -L https://github.com/mozilla/mozjpeg/archive/refs/tags/v4.1.1.tar.gz | tar -C $HOME -xzvf -
-cd ~/mozjpeg-4.1.1
+curl -L https://github.com/mozilla/mozjpeg/archive/refs/tags/v4.1.5.tar.gz | tar -C $HOME -xzvf -
+cd ~/mozjpeg-4.1.5
 
 mkdir build
 cd build
@@ -137,8 +137,8 @@ See the [libvips documentation](https://github.com/libvips/libvips#building-from
 [FFmpeg](https://ffmpeg.org/) is used for processing video files, [Pixiv ugoiras](https://danbooru.donmai.us/wiki_pages/ugoira), and animated GIFs.
 
 ```
-curl -L https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n5.1.2.tar.gz | tar -C $HOME -xzvf -
-cd ~/FFmpeg-n5.1.2
+curl -L https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n6.0.1.tar.gz | tar -C $HOME -xzvf -
+cd ~/FFmpeg-n6.0.1
 
 ./configure --disable-ffplay --disable-network --disable-doc --enable-libvpx --enable-libdav1d
 make -j
@@ -155,8 +155,8 @@ See the [FFmpeg documentation](https://trac.ffmpeg.org/wiki/CompilationGuide) fo
 [ExifTool](https://exiftool.org/) is used for extracting metadata from image and video files.
 
 ```
-curl -L https://github.com/exiftool/exiftool/archive/refs/tags/12.50.tar.gz | tar -C $HOME -xzvf -
-cd ~/exiftool-12.50
+curl -L https://github.com/exiftool/exiftool/archive/refs/tags/12.56.tar.gz | tar -C $HOME -xzvf -
+cd ~/exiftool-12.56
 
 perl Makefile.PL
 make -j
