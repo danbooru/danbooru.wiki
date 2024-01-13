@@ -15,12 +15,12 @@ Danbooru requires 1GB of RAM to run. For best performance, you should use a SSD 
 Danbooru has the following OS-level dependencies:
 
 * Ruby 3.2.1
-* Node.js 14.15.5 (for building the JS and CSS files)
+* Node.js 20.10.0 (for building the JS and CSS files)
 * Postgres 14+ (for the database)
-* Mozjpeg 4.1.1 (for generating thumbnails)
+* Mozjpeg 4.1.5 (for generating thumbnails)
 * Libvips 8.14.2 (for generating thumbnails)
-* FFmpeg 5.1.2 (for processing videos and GIFs)
-* ExifTool 12.50 (for extracting image metadata)
+* FFmpeg 6.0.1 (for processing videos and GIFs)
+* ExifTool 12.56 (for extracting image metadata)
 * Perl (for ExifTool)
 * Mkvtoolnix (for converting Pixiv ugoira files to .webm format)
 * Rclone (optional, for storing images on cloud storage)
