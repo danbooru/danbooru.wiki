@@ -6,7 +6,7 @@ The canonical installation process is listed in the [Dockerfile](https://github.
 
 You will need a Linux machine and some Linux familiarity. If you don't have a Linux machine, you can follow the [virtual machine installation guide](https://github.com/danbooru/danbooru/wiki/Virtual-Machine-Installation-Guide) to install Ubuntu in a virtual machine.
 
-This guide has been tested on Ubuntu 22.10. Other distros will work, but you will have to adapt it for your distro's package manager.
+This guide has been tested on Ubuntu 22.04. Other distros will work, but you will have to adapt it for your distro's package manager.
 
 Danbooru requires 1GB of RAM to run. For best performance, you should use a SSD for the database and thumbnail images.
 
