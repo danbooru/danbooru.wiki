@@ -1,6 +1,6 @@
 This guide explains how to install Danbooru manually, without using Docker. Manual installation is not recommended or supported, since it requires installing numerous dependencies from source, which is time-consuming and error-prone. Try the Docker image first if you're just getting started.
 
-The canonical installation process is listed in the [Dockerfile](https://github.com/danbooru/danbooru/blob/master/config/docker/Dockerfile.danbooru). This guide is adapted from the Dockerfile. When in doubt, refer to the Dockerfile.
+The canonical installation process is listed in the [Dockerfile](https://github.com/danbooru/danbooru/blob/master/Dockerfile). This guide is adapted from the Dockerfile. When in doubt, refer to the Dockerfile.
 
 # Prerequisites
 
