@@ -310,7 +310,7 @@ psql -U danbooru -l
 Now that the PostgreSQL server is running (whether in Docker or installed manually), we need to initialize the Danbooru database:
 
 ```
-bin/rails db:create db:migrate db:seed
+bin/rails db:prepare
 ```
 
 # Running Danbooru
