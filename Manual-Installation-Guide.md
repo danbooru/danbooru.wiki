@@ -71,7 +71,7 @@ You can optionally install Rust to enable [YJIT](https://github.com/ruby/ruby/bl
 apt-get install rustc # Optional. Installing Rust will enable YJIT support.
 
 asdf plugin add ruby
-RUBY_BUILD_OPTS="--verbose" RUBY_CONFIGURE_OPTS="--disable-install-doc" asdf install ruby 3.2.3
+asdf install ruby 3.2.3
 asdf global ruby 3.2.3
 
 export RUBY_YJIT_ENABLE=1 # Optional, to enable YJIT if YJIT support was built.
