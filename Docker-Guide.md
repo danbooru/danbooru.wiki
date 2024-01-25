@@ -237,7 +237,7 @@ sudo docker run --rm -it ghcr.io/danbooru/danbooru bash
 
 # Development tips
 
-Here are some tips on how to work with the code when using Docker.
+Here are some tips for working with the code under Docker.
 
 ## Debugging
 
