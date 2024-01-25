@@ -59,7 +59,7 @@ There are two main ways to run Danbooru: in production mode, or in development m
 
 The downsides of development mode are that:
 
-* It's not secure. Do not give others access to your development instance, or run it on a public-facing site. In development mode, it's possible for anyone with access to the instance to run code or login as any user.
+* It's not secure. It's possible for anyone with access to your instance to run code or login as any user. Do not give others access to your development instance, and don't use it for a public-facing site. 
 * It's slower, since code and JS/CSS assets aren't cached.
 * It's less stable, since it runs off the unstable `master` branch rather than the stable `production` branch.
 
