@@ -229,7 +229,7 @@ sudo env DANBOORU_IMAGE=danbooru docker compose up # For production mode
 DANBOORU_IMAGE=danbooru:development bin/dev up     # For development mode
 ```
 
-To run a bare Danbooru container without Docker Compose:
+To run a Danbooru container by itself without Docker Compose:
 
 ```bash
 sudo docker run --rm -it ghcr.io/danbooru/danbooru bash
