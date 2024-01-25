@@ -239,6 +239,8 @@ sudo docker run --rm -it ghcr.io/danbooru/danbooru bash
 
 Here are some tips on how to work with the code when using Docker.
 
+## Debugging
+
 To use a debugger, add `binding.break` to set a breakpoint in the code, then attach to the `danbooru` container to open the debugger when the breakpoint is hit:
 
 ```bash
@@ -247,6 +249,8 @@ docker attach danbooru-danbooru-1
 ```
 
 See also [Debugging Rails Applications](https://edgeguides.rubyonrails.org/debugging_rails_applications.html#entering-a-debugging-session) and [How to use the debug gem](https://github.com/ruby/debug#how-to-use).
+
+## Testing
 
 To run the test suite:
 
@@ -267,6 +271,8 @@ bin/dev run --rm bin/rails test test/unit/media_file_test.rb -n "/determine the 
 ```
 
 See also the [Testing Rails Applications](https://edgeguides.rubyonrails.org/testing.html) guide.
+
+Note that you will need to configure usernames and passwords in `.env.local` for every source site Danbooru supports, otherwise you will get test failures for many of the upload and source extractor tests.
 
 # Frequently Asked Questions
 
