@@ -193,6 +193,12 @@ To start a Postgres shell inside your instance (for debugging)
 sudo docker compose run --rm danbooru bin/rails dbconsole -p
 ```
 
+To get a shell inside the `danbooru` container:
+
+```bash
+sudo docker compose exec danbooru bash
+```
+
 To show the logs of a container:
 
 ```bash
@@ -231,16 +237,36 @@ sudo docker run --rm -it ghcr.io/danbooru/danbooru bash
 
 # Development tips
 
-Here are some tips on how to develop the code when using Docker.
+Here are some tips on how to work with the code when using Docker.
 
-To use a debugger, add `binding.break` to set a breakpoint in the code, then attach to the `danbooru` container to open the debugger:
+To use a debugger, add `binding.break` to set a breakpoint in the code, then attach to the `danbooru` container to open the debugger when the breakpoint is hit:
 
 ```bash
 bin/dev up -d
 docker attach danbooru-danbooru-1
 ```
 
-See also [Debugging Rails applications](https://edgeguides.rubyonrails.org/debugging_rails_applications.html#entering-a-debugging-session) and [How to use the debug gem](https://github.com/ruby/debug#how-to-use).
+See also [Debugging Rails Applications](https://edgeguides.rubyonrails.org/debugging_rails_applications.html#entering-a-debugging-session) and [How to use the debug gem](https://github.com/ruby/debug#how-to-use).
+
+To run the test suite:
+
+```bash
+bin/dev run --rm bin/rails test
+```
+
+To run the tests for a single file:
+
+```bash
+bin/dev run --rm bin/rails test test/unit/media_file_test.rb
+```
+
+To only run specific tests:
+
+```bash
+bin/dev run --rm bin/rails test test/unit/media_file_test.rb -n "/determine the correct dimensions/"
+```
+
+See also the [Testing Rails Applications](https://edgeguides.rubyonrails.org/testing.html) guide.
 
 # Frequently Asked Questions
 
