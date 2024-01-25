@@ -12,7 +12,7 @@ This is just a quick demo. Read the rest of this guide to learn how to run a ful
 
 # Preliminaries
 
-This guide explains how to install and run Danbooru using [Docker](https://docs.docker.com/get-started/overview/). Using Docker is the recommended way to run Danbooru. It's possible to [install Danbooru manually](https://github.com/danbooru/danbooru/wiki/Manual-Installation-Guide), but manual installation is more difficult and not supported.
+This guide explains how to install and run Danbooru using [Docker](https://www.docker.com/get-started/). Using Docker is the recommended way to run Danbooru. It's possible to [install Danbooru manually](https://github.com/danbooru/danbooru/wiki/Manual-Installation-Guide), but manual installation is more difficult and not supported.
 
 If you've never used Docker before, don't be put off. It's easier to learn Docker than to install and run Danbooru manually.
 
@@ -65,7 +65,7 @@ The downsides of development mode are that:
 
 In short: use production mode if you want to run a personal booru or a public-facing site. Use development mode **only** if you need to edit the code and **only** if it's not a public site.
 
-## Production
+## Running in production mode
 
 To start Danbooru, do:
 
@@ -89,7 +89,7 @@ sudo docker compose down --volumes
 
 Next read the [Configuration](#configuration) section to learn how to configure your instance.
 
-## Development
+## Running in development mode
 
 To start Danbooru in development mode, do:
 
@@ -115,6 +115,27 @@ bin/dev down --volumes
 ```
 
 Next read the [Configuration](#configuration) section to learn how to configure your instance.
+
+## Running in Visual Studio Code
+
+It's possible to run Danbooru from inside Visual Studio Code. This is the easiest way to run Danbooru if you're using Windows or if you're more comfortable with VS Code than the command line.
+
+To get started:
+
+* Install [Docker](https://docs.docker.com/get-docker/)
+* Install [Git](https://git-scm.com/downloads)
+* Install [Visual Studio Code](https://code.visualstudio.com/download)
+* Install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
+* Clone the Danbooru repo. In VS Code, press `Ctrl+Shift+P`, type `git clone`, then type `https://github.com/danbooru/danbooru` in the window.
+* Open the Danbooru folder.
+* A window will appear in the bottom right saying `Folder contains a devcontainer...`. Click the `Reopen in container` option. Or press `Ctrl+Shift+P` and type `open folder in container`.
+* A Danbooru instance will launch in the background. When it's done, you can open it at http://localhost:3000.
+
+For more information:
+
+* https://code.visualstudio.com/docs/devcontainers/containers
+* https://code.visualstudio.com/docs/devcontainers/tutorial
+* https://containers.dev/
 
 # Configuration
 
@@ -286,7 +307,7 @@ Set `DANBOORU_CANONICAL_URL` to the URL for your site. For example, if your site
 
 # References
 
-* https://docs.docker.com/get-docker/
+* https://www.docker.com/get-started/
 * https://docs.docker.com/compose/install/
 * https://docs.docker.com/compose/reference/
 * https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04
