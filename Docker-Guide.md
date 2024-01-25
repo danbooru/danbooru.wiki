@@ -2,7 +2,7 @@
 
 Run this to start a demo Danbooru instance:
 
-```
+```bash
 curl -sSL https://raw.githubusercontent.com/danbooru/danbooru/master/bin/setup | sh
 ```
 
@@ -29,7 +29,6 @@ First, download Danbooru's code:
 ```bash
 git clone http://github.com/danbooru/danbooru
 cd danbooru
-
 ```
 
 Next, install Docker. The `bin/setup` script will try to do that automatically:
@@ -40,7 +39,7 @@ bin/setup
 
 If that doesn't work, then you can try using Docker's install script:
 
-```
+```bash
 curl -fsSL https://get.docker.com | sh
 ```
 
@@ -48,7 +47,7 @@ If that still doesn't work, or you don't want to use the install script, then fo
 
 To check that Docker is installed and working, try these commands:
 
-```
+```bash
 sudo docker info
 sudo docker version
 sudo docker compose version
@@ -70,7 +69,7 @@ In short: use production mode if you want to run a personal booru or a public-fa
 
 To start Danbooru, do:
 
-```
+```bash
 sudo docker compose up
 ```
 
@@ -84,7 +83,7 @@ touch .env.local config/danbooru_local_config.rb
 
 When you're done, you can run this to shut down the instance and delete all the data:
 
-```
+```bash
 sudo docker compose down --volumes
 ```
 
@@ -94,13 +93,13 @@ Next read the [Configuration](#configuration) section to learn how to configure 
 
 To start Danbooru in development mode, do:
 
-```
+```bash
 bin/dev
 ```
 
 Alternatively, you can do:
 
-```
+```bash
 sudo docker compose -f docker-compose.dev.yaml up
 ```
 
@@ -111,7 +110,7 @@ Give it a few minutes to finish. When it's done, Danbooru will be running at htt
 
 When you're done, run this to shut down the instance and delete all the data:
 
-```
+```bash
 bin/dev down --volumes
 ```
 
@@ -127,7 +126,135 @@ See `config/danbooru_default_config.rb` for the default settings.
 
 After you change your config, restart your instance with `docker compose restart` or `bin/dev restart`.
 
+
+# Working with Docker
+
+Here are some useful commands for working with your instance. If working in development mode, write `bin/dev` instead of `sudo docker compose`.
+
+To start your instance:
+
+```bash
+sudo docker compose up
+```
+
+To stop your instance, press `Ctrl+C`, or do:
+
+```bash
+sudo docker compose down
+```
+
+To delete all data for your instance:
+
+```bash
+sudo docker compose down --volumes
+```
+
+To update your instance:
+
+```bash
+git pull
+sudo docker compose pull
+sudo docker compose down
+sudo docker compose up
+```
+
+To backup your data:
+
+```bash
+sudo docker compose run --rm -T danbooru bin/rails danbooru:database:backup > danbooru-database.pg_dump
+sudo docker compose run --rm -T danbooru bin/rails danbooru:images:backup > danbooru-images.tar
+sudo docker compose cp iqdb:/iqdb/data/iqdb.sqlite ./
+```
+
+To restore your data:
+
+```bash
+sudo docker compose down --volumes
+sudo docker compose run --rm -T danbooru bin/rails danbooru:database:restore < danbooru-database.pg_dump
+sudo docker compose run --rm -T danbooru bin/rails danbooru:images:restore < danbooru-images.tar
+sudo docker compose cp ./iqdb.sqlite iqdb:/iqdb/data/iqdb.sqlite
+```
+
+To start a Bash shell inside your instance (for debugging).
+
+```bash
+sudo docker compose run --rm danbooru bash
+```
+
+To start a Rails console inside your instance (for debugging)
+
+```bash
+sudo docker compose run --rm danbooru bin/rails console
+```
+
+To start a Postgres shell inside your instance (for debugging)
+
+```bash
+sudo docker compose run --rm danbooru bin/rails dbconsole -p
+```
+
+To show the logs of a container:
+
+```bash
+sudo docker compose logs -f danbooru
+```
+
+To start two Danbooru instances at the same time:
+
+```bash
+sudo env DANBOORU_PORT=3000 docker compose -p danbooru-1 up
+sudo env DANBOORU_PORT=3001 docker compose -p danbooru-2 up
+sudo docker compose -p danbooru-1 down --volumes
+sudo docker compose -p danbooru-2 down --volumes
+```
+
+To build a new image:
+
+```bash
+# You have to commit your changes first.
+git commit --all
+bin/build-docker-image
+```
+
+To use your custom image:
+
+```bash
+sudo env DANBOORU_IMAGE=danbooru docker compose up # For production mode
+DANBOORU_IMAGE=danbooru:development bin/dev up     # For development mode
+```
+
+To run a bare Danbooru container without Docker Compose:
+
+```bash
+sudo docker run --rm -it ghcr.io/danbooru/danbooru bash
+```
+
+# Development tips
+
+Here are some tips on how to develop the code when using Docker.
+
+To use a debugger, add `binding.break` to set a breakpoint in the code, then attach to the `danbooru` container to open the debugger:
+
+```bash
+bin/dev up -d
+docker attach danbooru-danbooru-1
+```
+
+See also [Debugging Rails applications](https://edgeguides.rubyonrails.org/debugging_rails_applications.html#entering-a-debugging-session) and [How to use the debug gem](https://github.com/ruby/debug#how-to-use).
+
+# Frequently Asked Questions
+
+#### Where are my images and data stored?
+
+Images and data are stored inside Docker in [Docker volumes](https://docs.docker.com/storage/volumes/). Use the backup and restore commands above to get your data in or out.
+
+#### How do I run a booru under my own domain name?
+
+Set `DANBOORU_CANONICAL_URL` to the URL for your site. For example, if your site is `mybooru.example.com`, then put `DANBOORU_CANONICAL_URL=http://mybooru.example.com` in `.env.local`.
+
 # References
 
 * https://docs.docker.com/get-docker/
 * https://docs.docker.com/compose/install/
+* https://docs.docker.com/compose/reference/
+* https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04
