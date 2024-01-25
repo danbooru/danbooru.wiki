@@ -118,7 +118,7 @@ Next read the [Configuration](#configuration) section to learn how to configure 
 
 ## Running in Visual Studio Code
 
-It's possible to run Danbooru from inside Visual Studio Code. This is the easiest way to run Danbooru if you're using Windows or if you're more comfortable with VS Code than the command line.
+It's possible to run Danbooru from inside Visual Studio Code. This is the easiest way to run Danbooru if you're using Windows, or if you're more comfortable with VS Code than the command line.
 
 To get started:
 
