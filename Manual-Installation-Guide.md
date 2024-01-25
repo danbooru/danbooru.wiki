@@ -14,13 +14,13 @@ Danbooru requires 1GB of RAM to run. For best performance, you should use a SSD 
 
 Danbooru has the following OS-level dependencies:
 
-* Ruby 3.2.1
+* Ruby 3.2.3
 * Node.js 20.10.0 (for building the JS and CSS files)
 * Postgres 14+ (for the database)
 * Mozjpeg 4.1.5 (for generating thumbnails)
 * Libvips 8.14.2 (for generating thumbnails)
-* FFmpeg 6.0.1 (for processing videos and GIFs)
-* ExifTool 12.56 (for extracting image metadata)
+* FFmpeg 6.1.1 (for processing videos and GIFs)
+* ExifTool 12.70 (for extracting image metadata)
 * Perl (for ExifTool)
 * Mkvtoolnix (for converting Pixiv ugoira files to .webm format)
 * Rclone (optional, for storing images on cloud storage)
@@ -72,7 +72,7 @@ apt-get install rustc # Optional. Installing Rust will enable YJIT support.
 
 asdf plugin add ruby
 RUBY_BUILD_OPTS="--verbose" RUBY_CONFIGURE_OPTS="--disable-install-doc" asdf install ruby 3.2.1
-asdf global ruby 3.2.1
+asdf global ruby 3.2.3
 
 export RUBY_YJIT_ENABLE=1 # Optional, to enable YJIT if YJIT support was built.
 ruby --version
@@ -137,8 +137,8 @@ See the [libvips documentation](https://github.com/libvips/libvips#building-from
 [FFmpeg](https://ffmpeg.org/) is used for processing video files, [Pixiv ugoiras](https://danbooru.donmai.us/wiki_pages/ugoira), and animated GIFs.
 
 ```
-curl -L https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n6.0.1.tar.gz | tar -C $HOME -xzvf -
-cd ~/FFmpeg-n6.0.1
+curl -L https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n6.1.1.tar.gz | tar -C $HOME -xzvf -
+cd ~/FFmpeg-n6.1.1
 
 ./configure --disable-ffplay --disable-network --disable-doc --enable-libvpx --enable-libdav1d
 make -j
@@ -155,8 +155,8 @@ See the [FFmpeg documentation](https://trac.ffmpeg.org/wiki/CompilationGuide) fo
 [ExifTool](https://exiftool.org/) is used for extracting metadata from image and video files.
 
 ```
-curl -L https://github.com/exiftool/exiftool/archive/refs/tags/12.56.tar.gz | tar -C $HOME -xzvf -
-cd ~/exiftool-12.56
+curl -L https://github.com/exiftool/exiftool/archive/refs/tags/12.70.tar.gz | tar -C $HOME -xzvf -
+cd ~/exiftool-12.70
 
 perl Makefile.PL
 make -j
@@ -389,8 +389,8 @@ asdf update
 asdf plugin update ruby
 
 # Install latest Ruby version
-asdf install ruby 3.2.1
-asdf shell ruby 3.2.1
+asdf install ruby 3.2.3
+asdf shell ruby 3.2.3
 
 # Reinstall Ruby gems
 bin/bundle install
