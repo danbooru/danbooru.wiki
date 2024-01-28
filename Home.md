@@ -1,1 +1,1 @@
-See the [[Docker Guide]] for running Danbooru with Docker or the [[Manual Installation Guide]] for running Danbooru without Docker.
+See the [[Docker Guide]] for how to run Danbooru inside Docker. This is the recommended setup. See the [[Manual Installation Guide]] how to run Danbooru without Docker.
