@@ -42,7 +42,7 @@ sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-con
   libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev \
   libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev \
   libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev \
-  libyaml-dev libffi-dev libreadline-dev
+  libyaml-dev libffi-dev libreadline-dev libsodium23
 ```
 
 These are the requirements for Ubuntu 22.10. If you're running another distro or another version of Ubuntu, you may have to adapt the names or versions of some of these packages.
