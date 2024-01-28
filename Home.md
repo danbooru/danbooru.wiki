@@ -1,1 +1,1 @@
-Welcome to the danbooru wiki!
+See the [[Docker Guide]] for running Danbooru with Docker or the [[Manual Installation Guide]] for running Danbooru without Docker.
