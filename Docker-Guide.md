@@ -8,7 +8,7 @@ sh -c "$(curl -sSL https://raw.githubusercontent.com/danbooru/danbooru/master/bi
 
 This will install [Docker Compose](https://docs.docker.com/compose/) and launch a Danbooru instance. When it's done, Danbooru will be running at http://localhost:3000/.
 
-This is just a quick demo. Read the rest of this guide to learn how to run a full Danbooru instance.
+This is just a quick demo. Read on to learn how to run a full Danbooru instance.
 
 # Preliminaries
 
