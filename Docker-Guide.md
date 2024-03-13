@@ -165,7 +165,7 @@ See `config/danbooru_default_config.rb` for the default settings.
 
 After you change your config, restart your instance with `docker compose restart` or `bin/dev restart`.
 
-## Running a public site
+## Using a custom domain name
 
 If you want to run a public site with a custom domain name, then set `DANBOORU_CANONICAL_URL` to the URL of your site in `.env.local`.
 
