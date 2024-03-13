@@ -147,9 +147,9 @@ To try it out:
 3. Click the `Create new codespace` button.
 4. Wait a few minutes for it to launch.
 
-When it's done, it will open a Visual Studio Code window in your browser, and a new tab with your Danbooru instance. You may have to enable popups to open the Danbooru tab.
+When it's done, it will open a Visual Studio Code window in your browser, and a new tab with your Danbooru instance. You may have to enable popups for it to open the Danbooru tab.
 
-If you don't see the Danbooru tab, you can click the `Ports` tab in the VS Code window, then click the Globe icon under the `Forwarded Address` column next to the `Danbooru (3000)` port to open the tab. The address will look something like `https://fluffy-sniffle-qjppx59wr43jj8-3000.app.github.dev`.
+If you don't see the Danbooru tab, you can click the `Ports` tab in the VS Code window, then click the Globe icon under the `Forwarded Address` column next to the `Danbooru (3000)` port. The address will look something like `https://fluffy-sniffle-qjppx59wr43jj8-3000.app.github.dev`.
 
 Codespaces is a paid product, but you don't have to pay anything to try it out. There's a 60 hours per month free tier that doesn't require a credit card.
 
