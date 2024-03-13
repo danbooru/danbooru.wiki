@@ -1,9 +1,9 @@
 # Quickstart
 
-Run this to start a demo Danbooru instance:
+Run this to start a Danbooru instance:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/danbooru/danbooru/master/bin/setup | sh
+sh -c "$(curl -sSL https://raw.githubusercontent.com/danbooru/danbooru/master/bin/setup)"
 ```
 
 This will install [Docker Compose](https://docs.docker.com/compose/) and launch a Danbooru instance. When it's done, Danbooru will be running at http://localhost:3000/.
@@ -16,9 +16,9 @@ This guide explains how to install and run Danbooru using [Docker](https://www.d
 
 If you've never used Docker before, don't be put off. It's easier to learn Docker than to install and run Danbooru manually.
 
-Before you get started, be aware that Danbooru is not designed to be used as a personal booru to manage your own image collection, or as an easy way to build your own booru. The Danbooru code is mainly designed to fit the needs of the Danbooru website, and the Danbooru Docker image is mainly for testing or development of the website. It's possible to use it to run your own booru, but it's not designed for this purpose, and you will need some programming skills if you plan to use it this way.
+Before you get started, be aware that Danbooru is not designed to be used as your own personal booru, or as an easy way to build your own booru. The Danbooru codebase is mainly designed to fit the needs of the Danbooru website. It's possible to use it to run your own booru, but it's not designed for this purpose, and you will need some programming skills in order to customize it to fit your needs.
 
-If you're just looking for an easy way to manage your own image collection, consider [Hydrus](https://github.com/hydrusnetwork/hydrus) instead.
+If you're just looking for an easy way to manage your own image collection, consider [Hydrus](https://github.com/hydrusnetwork/hydrus) instead. If you're looking for an easy way to run your own booru, consider [Shimmie](https://github.com/shish/shimmie2).
 
 If you need help, ask in the [#technical](https://discord.com/channels/310432830138089472/310846683376517121) channel on the [Danbooru Discord](https://discord.gg/danbooru), or in the [discussions area](https://github.com/danbooru/danbooru/discussions) on Github.
 
@@ -53,17 +53,17 @@ sudo docker version
 sudo docker compose version
 ```
 
+Make sure you have at least Docker Compose v2.21.0.
+
 # Running Danbooru
 
-There are two main ways to run Danbooru: in production mode, or in development mode. The difference between the two is that in development mode, you can edit the code and your changes will immediately take effect. In production mode, you have to rebuild the image and restart the container to make any changes to the code.
+There are two ways to run Danbooru: in production mode, or in development mode.
 
-The downsides of development mode are that:
+Production mode is run with `sudo docker compose up`. Production mode is faster than development mode, but you have to rebuild the image and restart the container every time you make any changes to the code.
 
-* It's not secure. It's possible for anyone with access to your instance to run code or login as any user. Do not give others access to your development instance, and don't use it for a public-facing site. 
-* It's slower, since code and JS/CSS assets aren't cached.
-* It's less stable, since it runs off the unstable `master` branch rather than the stable `production` branch.
+Development mode is run with `bin/dev up`. In development mode, you can edit the code and your changes will immediately take effect. The downsides are that it's slower than production mode, it's less stable because it runs off the [master](https://github.com/danbooru/danbooru/commits/master/) branch instead of the [production](https://github.com/danbooru/danbooru/commits/production) branch, and it's not safe to let others have access to your instance. Anyone with access to your instance can run code or login as any user.
 
-In short: use production mode if you want to run a personal booru or a public-facing site. Use development mode **only** if you need to edit the code and **only** if it's not a public site.
+Use production mode if you just want to run your own booru. Use development mode if you plan on working on the code. Don't use development mode for a public site accessible by other people.
 
 ## Running in production mode
 
@@ -94,7 +94,7 @@ Next read the [Configuration](#configuration) section to learn how to configure 
 To start Danbooru in development mode, do:
 
 ```bash
-bin/dev
+bin/dev up
 ```
 
 Alternatively, you can do:
@@ -104,7 +104,6 @@ sudo docker compose -f docker-compose.dev.yaml up
 ```
 
 `bin/dev` is just a shortcut for that command.
-
 
 Give it a few minutes to finish. When it's done, Danbooru will be running at http://localhost:3000/.
 
@@ -139,7 +138,7 @@ For more information:
 
 ## Running in Github Codespaces
 
-[Github Codespaces](https://docs.github.com/en/codespaces) lets you run Danbooru inside your browser, without having to install anything on your computer. It works by launching a virtual machine in the cloud, running a new Danbooru instance and a copy of Visual Studio Code.
+[Github Codespaces](https://docs.github.com/en/codespaces) lets you run Danbooru inside your browser, without having to install anything on your computer. It works by launching a virtual machine in the cloud running a new Danbooru instance and a copy of Visual Studio Code.
 
 To try it out:
 
@@ -166,6 +165,40 @@ See `config/danbooru_default_config.rb` for the default settings.
 
 After you change your config, restart your instance with `docker compose restart` or `bin/dev restart`.
 
+## Running a public site
+
+If you want to run a public site with a custom domain name, then set `DANBOORU_CANONICAL_URL` to the URL of your site in `.env.local`.
+
+For example, if your site's address was `https://booru.example.com`, then you would set `DANBOORU_CANONICAL_URL="https://booru.example.com"` in `.env.local`.
+
+## Running a reverse proxy
+
+If your Danbooru instance is running behind a reverse proxy, then you need to set `DANBOORU_REVERSE_PROXY=true` in `.env.local`.
+
+Your reverse proxy should send the following headers:
+
+```
+# In Nginx syntax
+proxy_set_header Host $http_host;
+proxy_set_header X-Forwarded-Host $http_host;
+proxy_set_header X-Forwarded-Port $server_port;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Forwarded-For $remote_addr;
+```
+
+You can check that the headers are being sent correctly by doing `curl http://localhost:3000/nginx/headers` and `curl http://localhost:3000/status.json` (replacing `localhost:3000` with the URL for your site).
+
+The headers should look something like this:
+
+```
+Host: booru.example.com
+X-Forwarded-For: 1.2.3.4
+X-Forwarded-Host: booru.example.com
+X-Forwarded-Port: 443
+X-Forwarded-Proto: https
+```
+
+You can compare your headers with http://danbooru.donmai.us/nginx/headers and http://danbooru.donmai.us/status.json to see what a working example looks like.
 
 # Working with Docker
 
