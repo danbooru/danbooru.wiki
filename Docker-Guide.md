@@ -137,6 +137,25 @@ For more information:
 * https://code.visualstudio.com/docs/devcontainers/tutorial
 * https://containers.dev/
 
+## Running in Github Codespaces
+
+[Github Codespaces](https://docs.github.com/en/codespaces) lets you run Danbooru inside your browser, without having to install anything on your computer. It works by launching a virtual machine in the cloud, running a new Danbooru instance and a copy of Visual Studio Code.
+
+To try it out:
+
+1. [Create a Github account](https://github.com/signup) if you don't have one already.
+2. Click [Open in Github Codespaces](https://codespaces.new/danbooru/danbooru?quickstart=1).
+3. Click the `Create new codespace` button.
+4. Wait a few minutes for it to launch.
+
+When it's done, it will open a Visual Studio Code window in your browser, and a new tab with your Danbooru instance. You may have to enable popups to open the Danbooru tab.
+
+If you don't see the Danbooru tab, you can click the `Ports` tab in the VS Code window, then click the Globe icon under the `Forwarded Address` column next to the `Danbooru (3000)` port to open the tab. The address will look something like `https://fluffy-sniffle-qjppx59wr43jj8-3000.app.github.dev`.
+
+Codespaces is a paid product, but you don't have to pay anything to try it out. There's a 60 hours per month free tier that doesn't require a credit card.
+
+When you're done, you can go to your [Codespaces page](https://github.com/codespaces) to stop and delete your codespace.
+
 # Configuration
 
 To configure your instance, edit the files `.env.local` or `config/danbooru_local_config.rb`.
