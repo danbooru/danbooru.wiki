@@ -16,7 +16,7 @@ This guide explains how to install and run Danbooru using [Docker](https://www.d
 
 If you've never used Docker before, don't be put off. It's easier to learn Docker than to install and run Danbooru manually.
 
-Before you get started, be aware that Danbooru is not designed to be used as your own personal booru, or as an easy way to build your own booru. The Danbooru codebase is mainly designed to fit the needs of the Danbooru website. It's possible to use it to run your own booru, but it's not designed for this purpose, and you will need some programming skills in order to customize it to fit your needs.
+Before getting started, be aware that Danbooru is not designed to be used as a personal booru, or as an easy way to build your own booru. The Danbooru codebase is mainly designed to fit the needs of the Danbooru website. It's possible to use it to run your own booru, but it's not designed for this, and you'll need some programming skills in order to customize it for your needs.
 
 If you're just looking for an easy way to manage your own image collection, consider [Hydrus](https://github.com/hydrusnetwork/hydrus) instead. If you're looking for an easy way to run your own booru, consider [Shimmie](https://github.com/shish/shimmie2).
 
@@ -356,6 +356,10 @@ Images and data are stored inside Docker in [Docker volumes](https://docs.docker
 #### How do I run a booru under my own domain name?
 
 Set `DANBOORU_CANONICAL_URL` to the URL for your site. For example, if your site is `mybooru.example.com`, then put `DANBOORU_CANONICAL_URL=http://mybooru.example.com` in `.env.local`.
+
+#### I get a `HTTP Origin header didn't match request.base_url` error
+
+This usually means you're running behind a reverse proxy and either `DANBOORU_REVERSE_PROXY` isn't set, or your proxy isn't sending the right headers. Put `DANBOORU_REVERSE_PROXY=true` in `.env.local` and read the [Running a reverse proxy](#running-a-reverse-proxy) section above to make sure you're sending the right headers.
 
 # References
 
