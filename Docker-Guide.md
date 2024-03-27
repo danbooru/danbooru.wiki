@@ -321,6 +321,8 @@ bin/dev up -d
 docker attach danbooru-danbooru-1
 ```
 
+Another trick is to write a test case that triggers the bug, then put `binding.break` in the test case or in the code where you think the bug lies. Then run your test with `bin/rails test test/unit/post_test.rb -n "/name of your test/"`.
+
 See also [Debugging Rails Applications](https://edgeguides.rubyonrails.org/debugging_rails_applications.html#entering-a-debugging-session) and [How to use the debug gem](https://github.com/ruby/debug#how-to-use).
 
 ## Testing
