@@ -354,7 +354,7 @@ Here are some things to try if you can't get it to work:
 * Restart your instance with `docker compose down; docker compose up`.
 * Check the logs with `docker compose logs -f`.
 * Upgrade to the latest version with `git pull; docker compose pull; docker compose down; docker compose up`.
-* Try running with `bin/dev up` instead of `docker compose up` (or vice versa).
+* Run with `bin/dev up` instead of `docker compose up` (or vice versa).
 
 # Frequently Asked Questions
 
