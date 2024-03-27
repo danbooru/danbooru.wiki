@@ -361,6 +361,14 @@ Set `DANBOORU_CANONICAL_URL` to the URL for your site. For example, if your site
 
 This usually means you're running behind a reverse proxy and either `DANBOORU_REVERSE_PROXY` isn't set, or your proxy isn't sending the right headers. Put `DANBOORU_REVERSE_PROXY=true` in `.env.local` and read the [Running a reverse proxy](#running-a-reverse-proxy) section above to make sure you're sending the right headers.
 
+#### I can't get it to work behind Cloudflare
+
+Do the following:
+
+* Set `DANBOORU_REVERSE_PROXY=true` in `.env` if Cloudflare's proxy is enabled (your site has an [orange cloud](https://developers.cloudflare.com/dns/manage-dns-records/reference/proxied-dns-records)).
+* Set `DANBOORU_PORT=80` in `.env` (or to another port [supported by Cloudflare](https://developers.cloudflare.com/fundamentals/reference/network-ports)). Cloudflare doesn't support port 3000 if proxying is enabled.
+* Don't enable [Full SSL mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/) unless you have SSL working on your server.
+
 # References
 
 * https://www.docker.com/get-started/
