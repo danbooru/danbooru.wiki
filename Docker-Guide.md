@@ -347,6 +347,15 @@ See also the [Testing Rails Applications](https://edgeguides.rubyonrails.org/tes
 
 Note that you will need to configure usernames and passwords in `.env.local` for every source site Danbooru supports, otherwise you will get test failures for many of the upload and source extractor tests.
 
+# Troubleshooting
+
+Here are some things to try if you can't get it to work:
+
+* Restart your instance with `docker compose down; docker compose up`.
+* Check the logs with `docker compose logs -f`.
+* Upgrade to the latest version with `git pull; docker compose pull; docker compose down; docker compose up`.
+* Try running with `bin/dev up` instead of `docker compose up` (or vice versa).
+
 # Frequently Asked Questions
 
 #### Where are my images and data stored?
@@ -368,6 +377,12 @@ Do the following:
 * Set `DANBOORU_REVERSE_PROXY=true` in `.env` if proxying is enabled in Cloudflare (your site has an [orange cloud](https://developers.cloudflare.com/dns/manage-dns-records/reference/proxied-dns-records)).
 * Set `DANBOORU_PORT=80` in `.env` (or use another port [supported by Cloudflare](https://developers.cloudflare.com/fundamentals/reference/network-ports)). Cloudflare doesn't support port 3000 if proxying is enabled.
 * Don't enable [Full SSL mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/) in Cloudflare unless you have SSL working on your server.
+
+#### It's not picking up my changes
+
+Make sure you restart your instance with `docker compose down; docker compose up` after you make changes to your config file.
+
+If you're running with `docker compose up` and you're trying to change the code, then you have to rebuild the Docker image for it to pick up your changes. It's easier to run with `bin/dev up` so that you don't have to rebuild the image every time you make a change. See the [Running Danbooru](#running-danbooru) section above.
 
 # References
 
