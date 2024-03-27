@@ -367,7 +367,7 @@ Do the following:
 
 * Set `DANBOORU_REVERSE_PROXY=true` in `.env` if proxying is enabled in Cloudflare (your site has an [orange cloud](https://developers.cloudflare.com/dns/manage-dns-records/reference/proxied-dns-records)).
 * Set `DANBOORU_PORT=80` in `.env` (or use another port [supported by Cloudflare](https://developers.cloudflare.com/fundamentals/reference/network-ports)). Cloudflare doesn't support port 3000 if proxying is enabled.
-* Don't enable [Full SSL mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/) unless you have SSL working on your server.
+* Don't enable [Full SSL mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/) in Cloudflare unless you have SSL working on your server.
 
 # References
 
