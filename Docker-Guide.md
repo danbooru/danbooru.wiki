@@ -380,7 +380,7 @@ Do the following:
 
 #### It's not picking up my changes
 
-Make sure you restart your instance with `docker compose down; docker compose up` after you make changes to your config file.
+Make sure you restart your instance with `docker compose down; docker compose up` after making any changes to your config file.
 
 If you're running with `docker compose up` and you're trying to change the code, then you have to rebuild the Docker image for it to pick up your changes. It's easier to run with `bin/dev up` so that you don't have to rebuild the image every time you make a change. See the [Running Danbooru](#running-danbooru) section above.
 
