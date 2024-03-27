@@ -359,7 +359,7 @@ Set `DANBOORU_CANONICAL_URL` to the URL for your site. For example, if your site
 
 #### I get a `HTTP Origin header didn't match request.base_url` error
 
-This usually means you're running behind a reverse proxy and either `DANBOORU_REVERSE_PROXY` isn't set, or your proxy isn't sending the right headers. Put `DANBOORU_REVERSE_PROXY=true` in `.env.local` and read the [Running a reverse proxy](#running-a-reverse-proxy) section above to make sure you're sending the right headers.
+This usually means you're running behind a reverse proxy and either `DANBOORU_REVERSE_PROXY` isn't set, or your proxy isn't sending the right headers. Put `DANBOORU_REVERSE_PROXY=true` in `.env` and read the [Running a reverse proxy](#running-a-reverse-proxy) section above to make sure you're sending the right headers.
 
 #### I can't get it to work behind Cloudflare
 
