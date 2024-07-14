@@ -1,6 +1,8 @@
 This guide explains how to install Danbooru manually, without using Docker. Manual installation is not recommended or supported, since it requires installing numerous dependencies from source, which is time-consuming and error-prone. Try the Docker image first if you're just getting started.
 
-The canonical installation process is listed in the [Dockerfile](https://github.com/danbooru/danbooru/blob/master/Dockerfile). This guide is adapted from the Dockerfile. When in doubt, refer to the Dockerfile.
+The canonical installation process is listed in the [Dockerfile](https://github.com/danbooru/danbooru/blob/master/Dockerfile). This guide is adapted from the Dockerfile. **When in doubt or meet any kind of problem, refer to the Dockerfile.**
+
+Remember that all the operation should be done as user, not as root. 
 
 # Prerequisites
 
@@ -71,8 +73,8 @@ You can optionally install Rust to enable [YJIT](https://github.com/ruby/ruby/bl
 apt-get install rustc # Optional. Installing Rust will enable YJIT support.
 
 asdf plugin add ruby
-asdf install ruby 3.2.3
-asdf global ruby 3.2.3
+asdf install ruby 3.3.2
+asdf global ruby 3.3.2
 
 export RUBY_YJIT_ENABLE=1 # Optional, to enable YJIT if YJIT support was built.
 ruby --version
@@ -176,14 +178,21 @@ See the [ExifTool documentation](https://exiftool.org/install.html) for addition
 [PostgreSQL](https://www.postgresql.org/) is the database used by Danbooru. The PostgreSQL client `psql` is needed to set up the database.
 
 ```
-# This defines $DISTRIB_CODENAME. DISTRIB_CODENAME=kinetic for Ubuntu 22.10.
-. /etc/lsb-release
 
-curl https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee -a /usr/share/keyrings/postgresql.gpg
-echo "deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt $DISTRIB_CODENAME-pgdg main" | sudo tee -a /etc/apt/sources.list.d/pgdg.list
+sudo apt install curl ca-certificates
+sudo install -d /usr/share/postgresql-common/pgdg
+sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
 
-sudo apt-get update
-sudo apt-get install postgresql-client-15
+# Create the repository configuration file:
+sudo sh -c 'echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+
+# Update the package lists:
+sudo apt update
+
+# Install the latest version of PostgreSQL:
+# If you want a specific version, use 'postgresql-client16' or similar instead of 'postgresql-client'
+
+sudo apt-get install postgresql-client
 
 psql --version
 ```
@@ -221,11 +230,21 @@ git clone https://github.com/danbooru/danbooru.git ~/danbooru
 cd ~/danbooru
 ```
 
+Next you need to install dtext_rb since it's no longer available as gem:
+```
+cd lib/dtext_rb
+bin/install
+cd ~/danbooru
+```
+
 Next install Ruby and Javascript libraries needed by Danbooru:
 
 ```
-bundle install -j
-yarn install
+bundle install --no-cache --jobs $(nproc)
+npm ci
+npx webpack --mode production -c config/webpack/webpack.config.js
+rm -f public/packs/**/*.{gz,br}
+
 ```
 
 Next compile Danbooru's CSS and Javascript files:
