@@ -2,13 +2,13 @@ This guide explains how to install Danbooru manually, without using Docker. Manu
 
 The canonical installation process is listed in the [Dockerfile](https://github.com/danbooru/danbooru/blob/master/Dockerfile). This guide is adapted from the Dockerfile. **When in doubt or meet any kind of problem, refer to the Dockerfile.**
 
-Remember that all the operation should be done as user, not as root. 
+Remember that all the operations should be done as user, not as root. 
 
 # Prerequisites
 
 You will need a Linux machine and some Linux familiarity. If you don't have a Linux machine, you can follow the [virtual machine installation guide](https://github.com/danbooru/danbooru/wiki/Virtual-Machine-Installation-Guide) to install Ubuntu in a virtual machine.
 
-This guide has been tested on Ubuntu 22.10. Other distros will work, but you will have to adapt it for your distro's package manager.
+This guide has been tested on Ubuntu 24.04. Other distros will work, but you will have to adapt it for your distro's package manager.
 
 Danbooru requires 1GB of RAM to run. For best performance, you should use a SSD for the database and thumbnail images.
 
@@ -16,17 +16,17 @@ Danbooru requires 1GB of RAM to run. For best performance, you should use a SSD 
 
 Danbooru has the following OS-level dependencies:
 
-* Ruby 3.2.3
-* Node.js 20.10.0 (for building the JS and CSS files)
-* Postgres 14+ (for the database)
-* Mozjpeg 4.1.5 (for generating thumbnails)
-* Libvips 8.14.2 (for generating thumbnails)
-* FFmpeg 6.1.1 (for processing videos and GIFs)
-* ExifTool 12.70 (for extracting image metadata)
-* Perl (for ExifTool)
-* Mkvtoolnix (for converting Pixiv ugoira files to .webm format)
-* Rclone (optional, for storing images on cloud storage)
-* OpenResty (optional, for serving images)
+* [Ruby](https://www.ruby-lang.org) 3.4.4
+* [Node.js](https://nodejs.org) 20.10.0 (for building the JS and CSS files)
+* [PostgreSQL](https://www.postgresql.org) 14+ (for the database)
+* [Mozjpeg](https://github.com/mozilla/mozjpeg) 4.1.5 (for generating thumbnails)
+* [Libvips](https://www.libvips.org) 8.14.2 (for generating thumbnails)
+* [FFmpeg](https://ffmpeg.org) 7.1.1 (for processing videos and GIFs)
+* [ExifTool](https://exiftool.org) 13.30 (for extracting image metadata)
+* [Perl](https://www.perl.org) (for ExifTool)
+* [Mkvtoolnix](https://mkvtoolnix.download) (for converting Pixiv ugoira files to .webm format)
+* [Rclone](https://rclone.org) (optional, for storing images on cloud storage)
+* [OpenResty](https://openresty.org) (optional, for serving images)
 
 These exact versions must be installed. Most distros don't ship these exact versions, so you will need to build them from source. Do not use the versions provided by your distro, as difficult-to-debug problems will arise if you don't have the correct versions of each dependency.
 
@@ -36,45 +36,46 @@ These exact versions must be installed. Most distros don't ship these exact vers
 
 First install various libraries and programs needed later on:
 
-```
+```bash
 sudo apt-get update
 sudo apt-get install curl ca-certificates build-essential cmake nasm git pkg-config perl perl-modules \
   meson libgirepository1.0-dev libarchive-zip-perl mkvtoolnix rclone gnupg openssl libpq5 libpq-dev \
-  libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-3 libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 \
-  libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx7 libvpx-dev libdav1d6 libdav1d-dev \
+  libgmpxx4ldbl zlib1g zlib1g-dev libfftw3-bin libwebp7 libwebpmux3 libwebpdemux2 liborc-0.4.0 liblcms2-2 \
+  libpng16-16 libexpat1 libglib2.0 libgif7 libexif12 libheif1 libvpx9 libvpx-dev libdav1d7 libdav1d-dev \
   libseccomp2 libseccomp-dev libjemalloc2 libarchive13 libfftw3-dev libwebp-dev liborc-dev liblcms2-dev \
   libpng-dev libexpat1-dev libglib2.0-dev libgif-dev libexif-dev libheif-dev libssl-dev libgmp-dev \
   libyaml-dev libffi-dev libreadline-dev libsodium23
 ```
 
-These are the requirements for Ubuntu 22.10. If you're running another distro or another version of Ubuntu, you may have to adapt the names or versions of some of these packages.
+These are the requirements for Ubuntu 24.04. If you're running another distro or another version of Ubuntu, you may have to adapt the names or versions of some of these packages.
 
 ### Install asdf
 
-[Asdf](https://asdf-vm.com/) is a package manager used to install Ruby and Node.
+[Asdf](https://asdf-vm.com) is a package manager used to install Ruby and Node.
 
-```
-git clone https://github.com/asdf-vm/asdf.git ~/.asdf
-echo ". $HOME/.asdf/asdf.sh" >> ~/.bashrc
+```bash
+curl -L https://github.com/asdf-vm/asdf/releases/download/v0.17.0/asdf-v0.17.0-linux-amd64.tar.gz | tar -xzvf -
+sudo mv ./asdf /usr/local/bin
+echo 'export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"' >> ~/.bashrc
 exec bash # Restart the shell so that the above line loads.
 
 asdf --version # Test that it works
 ```
 
-See the [asdf documentation](https://asdf-vm.com/guide/getting-started.html#_1-install-dependencies) for additional help.
+See the [asdf documentation](https://asdf-vm.com/guide/getting-started.html#install-dependencies) for additional help.
 
 ### Install Ruby
 
-[Ruby](https://www.ruby-lang.org/en/) is the language Danbooru is written in.
+[Ruby](https://www.ruby-lang.org) is the language Danbooru is written in.
 
 You can optionally install Rust to enable [YJIT](https://github.com/ruby/ruby/blob/master/doc/yjit/yjit.md) support for Ruby. YJIT may improve performance (but probably not noticeably for a single-user booru).
 
-```
+```bash
 apt-get install rustc # Optional. Installing Rust will enable YJIT support.
 
 asdf plugin add ruby
-asdf install ruby 3.3.2
-asdf global ruby 3.3.2
+asdf install ruby 3.4.4
+asdf set -u ruby 3.4.4
 
 export RUBY_YJIT_ENABLE=1 # Optional, to enable YJIT if YJIT support was built.
 ruby --version
@@ -82,12 +83,12 @@ ruby --version
 
 ### Install Node.js
 
-[Node.js](https://nodejs.org/en/) is used to run Javascript tools to process the CSS and Javascript files.
+[Node.js](https://nodejs.org) is used to run Javascript tools to process the CSS and Javascript files.
 
-```
+```bash
 asdf plugin add nodejs
 asdf install nodejs 20.10.0
-asdf global nodejs 20.10.0
+asdf set -u nodejs 20.10.0
 npm install -g yarn
 
 node --version
@@ -97,7 +98,7 @@ node --version
 
 [MozJPEG](https://github.com/mozilla/mozjpeg) is a libjpeg replacement that has better quality and compression performance than libjpeg. MozJPEG is used for generating thumbnails.
 
-```
+```bash
 curl -L https://github.com/mozilla/mozjpeg/archive/refs/tags/v4.1.5.tar.gz | tar -C $HOME -xzvf -
 cd ~/mozjpeg-4.1.5
 
@@ -115,9 +116,9 @@ See the [MozJPEG documentation](https://github.com/mozilla/mozjpeg/blob/master/B
 
 ### Install libvips
 
-[Libvips](https://www.libvips.org/) is the image library used for processing images and generating thumbnails.
+[Libvips](https://www.libvips.org) is the image library used for processing images and generating thumbnails.
 
-```
+```bash
 curl -L https://github.com/libvips/libvips/releases/download/v8.14.2/vips-8.14.2.tar.xz | tar -C $HOME -xJvf -
 cd ~/vips-8.14.2
 
@@ -138,9 +139,9 @@ See the [libvips documentation](https://github.com/libvips/libvips#building-from
 
 [FFmpeg](https://ffmpeg.org/) is used for processing video files, [Pixiv ugoiras](https://danbooru.donmai.us/wiki_pages/ugoira), and animated GIFs.
 
-```
-curl -L https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n6.1.1.tar.gz | tar -C $HOME -xzvf -
-cd ~/FFmpeg-n6.1.1
+```bash
+curl -L https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n7.1.1.tar.gz | tar -C $HOME -xzvf -
+cd ~/FFmpeg-n7.1.1
 
 ./configure --disable-ffplay --disable-network --disable-doc --enable-libvpx --enable-libdav1d
 make -j
@@ -156,9 +157,9 @@ See the [FFmpeg documentation](https://trac.ffmpeg.org/wiki/CompilationGuide) fo
 
 [ExifTool](https://exiftool.org/) is used for extracting metadata from image and video files.
 
-```
-curl -L https://github.com/exiftool/exiftool/archive/refs/tags/12.70.tar.gz | tar -C $HOME -xzvf -
-cd ~/exiftool-12.70
+```bash
+curl -L https://github.com/exiftool/exiftool/archive/refs/tags/13.30.tar.gz | tar -C $HOME -xzvf -
+cd ~/exiftool-13.30
 
 perl Makefile.PL
 make -j
@@ -177,8 +178,7 @@ See the [ExifTool documentation](https://exiftool.org/install.html) for addition
 
 [PostgreSQL](https://www.postgresql.org/) is the database used by Danbooru. The PostgreSQL client `psql` is needed to set up the database.
 
-```
-
+```bash
 sudo apt install curl ca-certificates
 sudo install -d /usr/share/postgresql-common/pgdg
 sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
@@ -203,11 +203,11 @@ psql --version
 
 You can skip this step if you're running a private Danbooru instance just for yourself, and you don't mind reduced image serving performance (still perfectly fine for a single user).
 
-```
+```bash
 sudo apt-get install libpcre++-dev
 
-curl -L https://openresty.org/download/openresty-1.21.4.1.tar.gz | tar -C $HOME -xzvf -
-cd ~/openresty-1.21.4.1
+curl -L https://openresty.org/download/openresty-1.27.1.2.tar.gz | tar -C $HOME -xzvf -
+cd ~/openresty-1.27.1.2
 
 # https://github.com/openresty/docker-openresty/blob/master/alpine/Dockerfile
 ./configure -j$(nproc) --prefix=/usr/local \
@@ -225,13 +225,14 @@ At this point all the OS-level prerequisites have been installed, and we can mov
 
 First download Danbooru's code:
 
-```
+```bash
 git clone https://github.com/danbooru/danbooru.git ~/danbooru
 cd ~/danbooru
 ```
 
 Next you need to install dtext_rb since it's no longer available as gem:
-```
+
+```bash
 cd lib/dtext_rb
 bin/install
 cd ~/danbooru
@@ -239,7 +240,7 @@ cd ~/danbooru
 
 Next install Ruby and Javascript libraries needed by Danbooru:
 
-```
+```bash
 bundle install --no-cache --jobs $(nproc)
 npm ci
 npx webpack --mode production -c config/webpack/webpack.config.js
@@ -249,7 +250,7 @@ rm -f public/packs/**/*.{gz,br}
 
 Next compile Danbooru's CSS and Javascript files:
 
-```
+```bash
 bin/rails assets:precompile
 ```
 
@@ -263,13 +264,13 @@ Next we need to set up PostgreSQL. You can either run PostgreSQL in Docker, or i
 
 Run the following command to start PostgreSQL:
 
-```
+```bash
 sudo docker run --rm -it --shm-size=8g --network host -e POSTGRES_USER=danbooru -e POSTGRES_HOST_AUTH_METHOD=trust -v $HOME/danbooru-postgres:/var/lib/postgresql/data ghcr.io/danbooru/postgres:14.1 -c listen_addresses=localhost
 ```
 
 Run the following in a separate terminal to test that it works:
 
-```
+```bash
 psql -l postgresql://danbooru@localhost
 ```
 
@@ -283,7 +284,7 @@ See the [PostgreSQL Docker documentation](https://hub.docker.com/_/postgres) for
 
 First install the PostgreSQL server:
 
-```
+```bash
 sudo apt-get install postgresql
 ```
 
@@ -300,27 +301,27 @@ See the [PostgresSQL documentation](https://www.postgresql.org/docs/current/auth
 
 Now start the server:
 
-```
+```bash
 sudo systemctl enable postgresql
 sudo systemctl start postgresql
 ```
 
 Test that it works:
 
-```
+```bash
 psql -l -U postgres
 ```
 
 Now create a new user and database:
 
-```
+```bash
 createuser -U postgres --superuser danbooru --pwprompt
 createdb -U danbooru danbooru2
 ```
 
 This will create a new database called `danbooru2`, owned by the user `danbooru`. Now test it:
 
-```
+```bash
 psql -U danbooru -l
 ```
 
@@ -328,7 +329,7 @@ psql -U danbooru -l
 
 Now that the PostgreSQL server is running (whether in Docker or installed manually), we need to initialize the Danbooru database:
 
-```
+```bash
 bin/rails db:prepare
 ```
 
@@ -336,7 +337,7 @@ bin/rails db:prepare
 
 Now that Danbooru is installed and the database is configured, you're ready to run Danbooru:
 
-```
+```bash
 bin/rails server
 ```
 
@@ -348,7 +349,7 @@ Go to http://localhost:3000/users/new to create a new account. The first account
 
 Now you're ready to configure your installation. Copy `config/danbooru_default_config.rb` to `config/danbooru_local_config.rb` and edit it:
 
-```shell
+```bash
 cp config/danbooru_default_config.rb config/danbooru_local_config.rb
 ```
 
@@ -368,7 +369,7 @@ After editing your config, be sure to restart the Danbooru server.
 
 Periodically you will need to update your Danbooru installation. Do the following to update your install:
 
-```
+```bash
 git pull
 bin/bundle install
 bin/rails db:migrate
@@ -402,14 +403,14 @@ In some cases a migration might also require running a fix script in `script/fix
 
 Do this when updating to a new Ruby version:
 
-```
+```bash
 # Update asdf to be able to install the latest Ruby version
 asdf update
 asdf plugin update ruby
 
 # Install latest Ruby version
-asdf install ruby 3.2.3
-asdf shell ruby 3.2.3
+asdf install ruby 3.4.4
+asdf set -u ruby 3.4.4
 
 # Reinstall Ruby gems
 bin/bundle install
@@ -419,7 +420,7 @@ bin/bundle install
 
 If you've installed everything and you can't get it to work, try the following commands to make sure Rails can run:
 
-```
+```bash
 bin/rails --version
 bin/rails about
 bin/rails console
@@ -427,7 +428,7 @@ bin/rails console
 
 If you're having database problems, try the following commands to make sure you can connect to the database:
 
-```
+```bash
 bin/rails dbconsole -p
 psql postgresql://danbooru@localhost/danbooru2 -c "\d+" # This should output a big list of tables.
 ```
