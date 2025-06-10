@@ -17,7 +17,7 @@ Danbooru requires 1GB of RAM to run. For best performance, you should use a SSD 
 Danbooru has the following OS-level dependencies:
 
 * [Ruby](https://www.ruby-lang.org) 3.4.4
-* [Node.js](https://nodejs.org) 20.10.0 (for building the JS and CSS files)
+* [Node.js](https://nodejs.org) 22.16.0 (for building the JS and CSS files)
 * [PostgreSQL](https://www.postgresql.org) 14+ (for the database)
 * [Mozjpeg](https://github.com/mozilla/mozjpeg) 4.1.5 (for generating thumbnails)
 * [Libvips](https://www.libvips.org) 8.14.2 (for generating thumbnails)
@@ -87,9 +87,8 @@ ruby --version
 
 ```bash
 asdf plugin add nodejs
-asdf install nodejs 20.10.0
-asdf set -u nodejs 20.10.0
-npm install -g yarn
+asdf install nodejs 22.16.0
+asdf set -u nodejs 22.16.0
 
 node --version
 ```
