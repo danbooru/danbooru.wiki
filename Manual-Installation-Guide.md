@@ -253,7 +253,7 @@ Next compile Danbooru's CSS and Javascript files:
 bin/rails assets:precompile
 ```
 
-At the point Danbooru itself is runnable, but we still need to set up the database.
+At this point Danbooru itself is runnable, but we still need to set up the database.
 
 ### Configure PostgreSQL
 
