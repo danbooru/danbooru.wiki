@@ -16,7 +16,7 @@ Danbooru requires 1GB of RAM to run. For best performance, you should use a SSD 
 
 Danbooru has the following OS-level dependencies:
 
-* [Ruby](https://www.ruby-lang.org) 3.4.4
+* [Ruby](https://www.ruby-lang.org) 3.4.5
 * [Node.js](https://nodejs.org) 22.16.0 (for building the JS and CSS files)
 * [PostgreSQL](https://www.postgresql.org) 14+ (for the database)
 * [Mozjpeg](https://github.com/mozilla/mozjpeg) 4.1.5 (for generating thumbnails)
@@ -74,8 +74,8 @@ You can optionally install Rust to enable [YJIT](https://github.com/ruby/ruby/bl
 apt-get install rustc # Optional. Installing Rust will enable YJIT support.
 
 asdf plugin add ruby
-asdf install ruby 3.4.4
-asdf set -u ruby 3.4.4
+asdf install ruby 3.4.5
+asdf set -u ruby 3.4.5
 
 export RUBY_YJIT_ENABLE=1 # Optional, to enable YJIT if YJIT support was built.
 ruby --version
@@ -408,8 +408,8 @@ asdf update
 asdf plugin update ruby
 
 # Install latest Ruby version
-asdf install ruby 3.4.4
-asdf set -u ruby 3.4.4
+asdf install ruby 3.4.5
+asdf set -u ruby 3.4.5
 
 # Reinstall Ruby gems
 bin/bundle install
