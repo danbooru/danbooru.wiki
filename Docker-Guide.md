@@ -349,7 +349,7 @@ See also the [Testing Rails Applications](https://edgeguides.rubyonrails.org/tes
 
 Note that you will need to configure usernames and passwords in `.env.local` for every source site Danbooru supports, otherwise you will get test failures for many of the upload and source extractor tests.
 
-To run e2e tests like the ones under [test/system](../../tree/master/test/system) you will need to bring up the playwright container. You can do so by running `bin/dev --profile "test" up`.
+To run e2e tests like the ones under [test/system](https://github.com/danbooru/danbooru/tree/master/test/system) you will need to bring up the playwright container. You can do so by running `bin/dev --profile "test" up`.
 
 # Troubleshooting
 
