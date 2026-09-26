@@ -27,7 +27,7 @@ If you need help, ask in the [#technical](https://discord.com/channels/310432830
 First, download Danbooru's code:
 
 ```bash
-git clone http://github.com/danbooru/danbooru
+git clone https://github.com/danbooru/danbooru
 cd danbooru
 ```
 
@@ -348,6 +348,8 @@ bin/dev run --rm danbooru bin/rails test test/unit/media_file_test.rb -n "/deter
 See also the [Testing Rails Applications](https://edgeguides.rubyonrails.org/testing.html) guide.
 
 Note that you will need to configure usernames and passwords in `.env.local` for every source site Danbooru supports, otherwise you will get test failures for many of the upload and source extractor tests.
+
+To run e2e tests like the ones under [test/system](../../tree/master/test/system) you will need to bring up the playwright container. You can do so by running `bin/dev --profile "test" up`.
 
 # Troubleshooting
 
